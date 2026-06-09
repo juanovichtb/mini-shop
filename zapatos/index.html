@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zapatos Deportivos - Mini Shop</title>
+
+  <!-- CSS (el mismo que index.html) -->
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- HEADER / MENÚ (mismo que index.html) -->
+  <header class="header">
+    <nav class="nav">
+      <a href="../index.html" class="logo">Mini Shop</a>
+
+      <ul class="menu">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="../ropa/index.html">Ropa</a></li>
+        <li><a href="index.html">Zapatos</a></li>
+        <li><a href="../accesorios/index.html">Accesorios</a></li>
+        <li><a href="../contacto/index.html">Contacto</a></li>
+      </ul>
+
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- HERO PRINCIPAL (solo título, sin slider) -->
+  <section class="hero-zapatos">
+    <div class="hero-content">
+      <h1>Zapatos Deportivos</h1>
+      <p>Zapatillas para running, entrenamiento y trekking</p>
+    </div>
+  </section>
+
+  <!-- LISTADO COMPLETO DE ZAPATOS -->
+  <section class="lista-productos">
+    <div class="productos-grid" id="lista-productos">
+
+      <!-- Producto 1 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (1).webp" alt="Puma Court Classic Negra">
+        <h3>Puma Court Classic Negra</h3>
+        <p class="descripcion">Zapatilla casual Puma con diseño moderno en color negro y detalles blancos. Cómoda, resistente y perfecta para el uso diario.</p>
+        <button class="btn-whatsapp" data-producto="Puma Court Classic Negra">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 2 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (2).webp" alt="Puma Active Run Gris/Rojo">
+        <h3>Puma Active Run Gris/Rojo</h3>
+        <p class="descripcion">Calzado deportivo ligero con malla transpirable y excelente comodidad. Ideal para caminar, entrenar o actividades cotidianas.</p>
+        <button class="btn-whatsapp" data-producto="Puma Active Run Gris/Rojo">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (3).webp" alt="Adidas Run Everyday Gris">
+        <h3>Adidas Run Everyday Gris</h3>
+        <p class="descripcion">Zapatilla Adidas de estilo deportivo, fabricada con materiales ligeros y transpirables. Perfecta para entrenamiento ligero y uso diario.</p>
+        <button class="btn-whatsapp" data-producto="Adidas Run Everyday Gris">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 4 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (4).webp" alt="Chimpún Umbro Strike Rojo/Negro">
+        <h3>Chimpún Umbro Strike Rojo/Negro</h3>
+        <p class="descripcion">Chimpún Umbro ligero y resistente, perfecto para entrenamientos y partidos de fútbol.</p>
+        <button class="btn-whatsapp" data-producto="Chimpún Umbro Strike Rojo/Negro">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 5 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (5).webp" alt="Puma Court Flex Blanco/Rosa">
+        <h3>Puma Court Flex Blanco/Rosa</h3>
+        <p class="descripcion">Zapatilla Puma casual, cómoda y versátil para uso diario.</p>
+        <button class="btn-whatsapp" data-producto="Puma Court Flex Blanco/Rosa">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 6 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (6).webp" alt="Reebok Zapatillas negras con suela blanca">
+        <h3>Reebok Zapatillas negras con suela blanca</h3>
+        <p class="descripcion">Zapatillas de estilo casual/deportivo, en cuero sintético o material similar, con acabado negro y contraste blanco.</p>
+        <button class="btn-whatsapp" data-producto="Reebok Zapatillas negras con suela blanca">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 7 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (7).webp" alt="Puma Zapatillas negras con detalles verdes">
+        <h3>Puma Zapatillas negras con detalles verdes</h3>
+        <p class="descripcion">Zapatillas deportivas modernas con perforaciones en la parte superior y acentos en verde; ideales para uso diario.</p>
+        <button class="btn-whatsapp" data-producto="Puma Zapatillas negras con detalles verdes">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 8 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (8).webp" alt="Under Armour Zapatillas rojas con suela blanca">
+        <h3>Under Armour Zapatillas rojas con suela blanca</h3>
+        <p class="descripcion">Zapatillas deportivas en color rojo vibrante, con el logo característico y suela blanca tipo running/athletic.</p>
+        <button class="btn-whatsapp" data-producto="Under Armour Zapatillas rojas con suela blanca">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 9 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (9).webp" alt="Nike Zapatillas negras con logo blanco">
+        <h3>Nike Zapatillas negras con logo blanco</h3>
+        <p class="descripcion">Zapatillas deportivas negras con detalles blancos tipo clásico, estilo casual para uso diario.</p>
+        <button class="btn-whatsapp" data-producto="Nike Zapatillas negras con logo blanco">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 10 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (10).webp" alt="Puma Zapatillas negras/verde neón con suela amarilla">
+        <h3>Puma Zapatillas negras/verde neón con suela amarilla</h3>
+        <p class="descripcion">Modelo deportivo con combinación llamativa, ideal para entrenar o correr con buen agarre.</p>
+        <button class="btn-whatsapp" data-producto="Puma Zapatillas negras/verde neón con suela amarilla">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 11 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (11).webp" alt="Puma Zapatillas negras con rayas blanco/gris">
+        <h3>Puma Zapatillas negras con rayas blanco/gris</h3>
+        <p class="descripcion">Zapatillas deportivas de diseño moderno con franjas contrastantes y suela para tracción.</p>
+        <button class="btn-whatsapp" data-producto="Puma Zapatillas negras con rayas blanco/gris">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 12 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (12).webp" alt="Puma Zapatillas verdes y turquesa (estilo soccer)">
+        <h3>Puma Zapatillas verdes y turquesa (estilo soccer)</h3>
+        <p class="descripcion">Zapatillas deportivas en colores vibrantes, pensadas para actividades dinámicas y buen soporte.</p>
+        <button class="btn-whatsapp" data-producto="Puma Zapatillas verdes y turquesa (estilo soccer)">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 13 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (13).webp" alt="Puma “Mercedes” (negro con acentos verde)">
+        <h3>Puma/ “Mercedes” (negro con acentos verde)</h3>
+        <p class="descripcion">Zapatilla negra con detalles verde neón y diseño aerodinámico; look urbano y deportivo.</p>
+        <button class="btn-whatsapp" data-producto="Puma “Mercedes” (negro con acentos verde)">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 14 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (14).webp" alt="Puma Zapatillas blancas con logo negro (clásico)">
+        <h3>Puma Zapatillas blancas con logo negro (clásico)</h3>
+        <p class="descripcion">Modelo clásico en blanco con contraste oscuro, cómoda para calle y uso cotidiano.</p>
+        <button class="btn-whatsapp" data-producto="Puma Zapatillas blancas con logo negro (clásico)">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 15 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (15).webp" alt="Puma Zapatillas negras con franja blanca (estilo clásico)">
+        <h3>Puma Zapatillas negras con franja blanca (estilo clásico)</h3>
+        <p class="descripcion">Zapatillas negras con suela y paneles claros, estilo retro y muy combinables.</p>
+        <button class="btn-whatsapp" data-producto="Puma Zapatillas negras con franja blanca (estilo clásico)">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 16 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (16).webp" alt="Adidas Zapatillas blancas con 3 rayas verdes">
+        <h3>Adidas Zapatillas blancas con 3 rayas verdes</h3>
+        <p class="descripcion">Tenis Adidas blancos con detalles en verde, ligeros y perfectos para el día a día.</p>
+        <button class="btn-whatsapp" data-producto="Adidas Zapatillas blancas con 3 rayas verdes">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 17 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (17).webp" alt="Under Armour Zapatillas grises con detalles oscuros">
+        <h3>Under Armour Zapatillas grises con detalles oscuros</h3>
+        <p class="descripcion">Zapatillas deportivas grises con logo Under Armour, diseño texturizado y soporte estable.</p>
+        <button class="btn-whatsapp" data-producto="Under Armour Zapatillas grises con detalles oscuros">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 18 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (18).webp" alt="Under Armour Zapatillas negras con acentos rojos">
+        <h3>Under Armour Zapatillas negras con acentos rojos</h3>
+        <p class="descripcion">Zapatillas negras con líneas rojas y suela blanca, ideales para entrenamiento y caminar.</p>
+        <button class="btn-whatsapp" data-producto="Under Armour Zapatillas negras con acentos rojos">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 19 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (19).webp" alt="Adidas Zapatillas negras con suela blanca (estilo casual)">
+        <h3>Adidas Zapatillas negras con suela blanca (estilo casual)</h3>
+        <p class="descripcion">Tenis Adidas negros con acabado tipo tejido y suela blanca tipo plataforma ligera.</p>
+        <button class="btn-whatsapp" data-producto="Adidas Zapatillas negras con suela blanca (estilo casual)">🛒 Comprar</button>
+      </div>
+
+      <!-- Producto 20 -->
+      <div class="producto-card">
+        <img src="../assets/img/zapato_1 (20).webp" alt="Adidas Zapatillas blancas con rayas rojas/azules">
+        <h3>Adidas Zapatillas blancas con rayas rojas/azules</h3>
+        <p class="descripcion">Zapatillas blancas con franjas rojas y detalles deportivos, estilo clásico de Adidas.</p>
+        <button class="btn-whatsapp" data-producto="Adidas Zapatillas blancas con rayas rojas/azules">🛒 Comprar</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN CONTACTO (preview, mismo que index.html) -->
+  <section class="contacto" id="contacto">
+    <div class="contacto-container">
+      <h2>Contáctanos</h2>
+      <p class="contacto-subtitulo">¿Tienes preguntas? Estamos aquí para ayudarte</p>
+
+      <div class="contacto-grid">
+        <!-- Email -->
+        <div class="contacto-item">
+          <div class="contacto-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h3>Email</h3>
+          <p><a href="mailto:tuemail@dominio.com">tuemail@dominio.com</a></p>
+        </div>
+
+        <!-- Instagram -->
+        <div class="contacto-item">
+          <div class="contacto-icon">
+            <i class="fab fa-instagram"></i>
+          </div>
+          <h3>Instagram</h3>
+          <a href="https://instagram.com/tuusuario" class="btn-social instagram" target="_blank">
+            Seguir
+          </a>
+        </div>
+
+        <!-- Facebook -->
+        <div class="contacto-item">
+          <div class="contacto-icon">
+            <i class="fab fa-facebook-f"></i>
+          </div>
+          <h3>Facebook</h3>
+          <a href="https://facebook.com/tuusuario" class="btn-social facebook" target="_blank">
+            Seguir
+          </a>
+        </div>
+      </div>
+
+      <a href="../contacto/index.html" class="btn btn-primary btn-large">
+        Ver toda la información de contacto
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER (mismo que index.html) -->
+  <footer class="footer">
+    <p>&copy; 2026 Mini Shop. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- JavaScript (el mismo que index.html) -->
+  <script src="../js/main.js"></script>
+</body>
+
+</html>

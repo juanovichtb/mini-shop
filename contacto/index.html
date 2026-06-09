@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - Mini Shop</title>
+  
+  <!-- CSS (el mismo que index.html) -->
+  <link rel="stylesheet" href="../css/styles.css">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  
+  <!-- HEADER / MENÚ (mismo que index.html) -->
+  <header class="header">
+    <nav class="nav">
+      <a href="../index.html" class="logo">Mini Shop</a>
+      
+      <ul class="menu">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="../ropa/index.html">Ropa</a></li>
+        <li><a href="../zapatos/index.html">Zapatos</a></li>
+        <li><a href="../accesorios/index.html">Accesorios</a></li>
+        <li><a href="index.html">Contacto</a></li>
+      </ul>
+      
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- HERO CONTACTO -->
+  <section class="hero-contacto">
+    <div class="hero-content">
+      <h1>Contáctanos</h1>
+      <p>Estamos aquí para ayudarte con tu compra</p>
+    </div>
+  </section>
+
+  <!-- INFORMACIÓN DE CONTACTO COMPLETA -->
+  <section class="contacto-full">
+    <div class="contacto-container">
+      
+      <!-- Email -->
+      <div class="contacto-full-item">
+        <div class="contacto-icon">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <h3>Email</h3>
+        <p>¿Prefieres escribirnos por email?</p>
+        <a href="mailto:tuemail@dominio.com" class="btn btn-primary">
+          Enviar Email
+        </a>
+        <p class="contacto-info">
+          Respondemos en 2-4 horas laborables
+        </p>
+      </div>
+      
+      <!-- WhatsApp -->
+      <div class="contacto-full-item">
+        <div class="contacto-icon">
+          <i class="fab fa-whatsapp"></i>
+        </div>
+        <h3>WhatsApp</h3>
+        <p>¿Quieres comprar rápido? Habla con nosotros</p>
+        <a href="https://wa.me/593999541732?text=Hola%20%F0%9F%91%8B%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20 sobre%20tus%20productos%20%F0%9F%93%B1" 
+           class="btn btn-whatsapp" 
+           target="_blank">
+          💬 Chat en WhatsApp
+        </a>
+        <p class="contacto-info">
+          Número: +593 999541732
+        </p>
+      </div>
+      
+      <!-- Instagram -->
+      <div class="contacto-full-item">
+        <div class="contacto-icon">
+          <i class="fab fa-instagram"></i>
+        </div>
+        <h3>Instagram</h3>
+        <p>Seguinos para ver novedades y ofertas</p>
+        <a href="https://www.instagram.com/deportivoale14/" class="btn-social instagram" target="_blank">
+          Seguir en Instagram
+        </a>
+        <p class="contacto-info">
+          @deportivoale14
+        </p>
+      </div>
+      
+      <!-- Facebook -->
+      <div class="contacto-full-item">
+        <div class="contacto-icon">
+          <i class="fab fa-facebook-f"></i>
+        </div>
+        <h3>Facebook</h3>
+        <p>Más información y reseñas en Facebook</p>
+        <a href="https://l.instagram.com/?u=https%3A%2F%2Fwww.facebook.com%2Fmarketplace%2Fprofile%2F100001889309205%2F%3Fref%3Dpermalink%26mibextid%3DdXMIcH%26utm_source%3Dig%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio&e=AUAOsgTsbYwG9YfdzRuU9uJcN7EC5kvHE082vhuwRq4zDWmxg7UOFURWnCxxW2tz8eJNGCeFZZ6kEK5iCI7UxB50rEoKSgaXiNgPlyvPem0Uun42AypyslWa2MgMFBlyt4qS0jY" class="btn-social facebook" target="_blank">
+          Seguir en Facebook
+        </a>
+        <p class="contacto-info">
+          Mini Shop Ecuador
+        </p>
+      </div>
+      
+      <!-- Ubicación -->
+      <div class="contacto-full-item ubicacion">
+        <div class="contacto-icon">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <h3>Ubicación</h3>
+        <p>¿Quieres visitarnos?</p>
+        <p class="contacto-ubicacion">
+          <strong>Quito, Ecuador</strong><br>
+          Pichincha, EC
+        </p>
+        <a href="https://www.google.com/maps/search/Quito,Ecuador" 
+           class="btn btn-secondary" 
+           target="_blank">
+          🗺️ Ver en Google Maps
+        </a>
+      </div>
+      
+      <!-- Horario -->
+      <div class="contacto-full-item horario">
+        <div class="contacto-icon">
+          <i class="fas fa-clock"></i>
+        </div>
+        <h3>Horario</h3>
+        <p>¿Cuándo estamos disponibles?</p>
+        <ul class="contacto-horario-lista">
+          <li><strong>Lunes - Viernes:</strong> 9:00 - 18:00</li>
+          <li><strong>Sábado:</strong> 9:00 - 14:00</li>
+          <li><strong>Domingo:</strong> (no laborable)</li>
+        </ul>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- FORMULARIO DE CONSULTA (opcional) -->
+  <section class="formulario-contacto">
+    <div class="formulario-container">
+      <h2>Envíanos un mensaje</h2>
+      <p class="formulario-subtitulo">¿Tienes alguna pregunta? Déjanos tu consulta</p>
+      
+      <form class="formulario" id="formularioContacto">
+        <div class="formulario-group">
+          <label for="nombre">Nombre:</label>
+          <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+        </div>
+        
+        <div class="formulario-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required placeholder="tu@email.com">
+        </div>
+        
+        <div class="formulario-group">
+          <label for="mensaje">Mensaje:</label>
+          <textarea id="mensaje" name="mensaje" required rows="5" placeholder="¿En qué podemos ayudarte?"></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-large">
+          Enviar Mensaje
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER (mismo que index.html) -->
+  <footer class="footer">
+    <p>&copy; 2026 Mini Shop. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- JavaScript (el mismo que index.html) -->
+  <script src="../js/main.js"></script>
+  
+  <!-- Script para formulario (opcional) -->
+  <script>
+    // Manejar envío de formulario
+    const formulario = document.getElementById('formularioContacto');
+    
+    if (formulario) {
+      formulario.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const nombre = document.getElementById('nombre').value;
+        const email = document.getElementById('email').value;
+        const mensaje = document.getElementById('mensaje').value;
+        
+        // Crear mensaje para WhatsApp
+        const whatsappMensaje = `Hola%20%F0%9F%91%8B%2C%20quiero%20consultar:%20\n\nNombre:%20${nombre}\nEmail:%20${email}\nMensaje:%20${mensaje}`;
+        const whatsappUrl = `https://wa.me/593984928135?text=${whatsappMensaje}`;
+        
+        // Abrir WhatsApp
+        window.open(whatsappUrl, '_blank');
+        
+        // Reset formulario
+        formulario.reset();
+        
+        // Mostrar mensaje
+        alert('✅ ¡Gracias! Se abrió WhatsApp con tu mensaje.');
+      });
+    }
+  </script>
+</body>
+</html>
