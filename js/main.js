@@ -143,7 +143,7 @@ if (isHomePage) {
 document.querySelectorAll('.btn-whatsapp').forEach(btn => {
   btn.addEventListener('click', () => {
     const producto = btn.dataset.producto || '';
-    const numero = '593992925398';
+    const numero = '593999541732';
     const mensaje = `Hola 👋, me interesa: ${producto}`;
     const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
     window.open(url, '_blank');
