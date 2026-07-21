@@ -1,860 +1,636 @@
-/* ============================================
-   css/styles.css - Mini Shop
-   Organizado por secciones modularmente
-   ============================================ */
+/* =====================================
+   RESET Y BASE
+===================================== */
 
-/* ============================================
-   1. BASE - Estilos globales (todas las páginas)
-   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-   * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  
-  body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #1a1a1a;
-    background: #ffffff;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-  
-  h1, h2, h3 {
-    font-weight: 700;
-    line-height: 1.2;
-  }
-  
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-  
-  img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-  }
-  
-  /* ============================================
-     2. HEADER - Menú (todas las páginas)
-     ============================================ */
-  
-  .header {
-    background: #ffffff;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-  }
-  
-  .nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 40px;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-  
-  .logo {
-    font-size: 28px;
-    font-weight: 700;
-    color: #1a1a1a;
-  }
-  
-  .menu {
-    display: flex;
-    list-style: none;
-    gap: 30px;
-  }
-  
-  .menu a {
-    font-size: 16px;
-    font-weight: 500;
-    color: #1a1a1a;
-    transition: color 0.3s;
-  }
-  
-  .menu a:hover {
-    color: #e63946;
-  }
-  
-  .menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-  }
-  
-  /* ============================================
-     3. HERO - Slider (solo index.html)
-     ============================================ */
-  
-  .hero {
-    position: relative;
-    height: 600px;
-    margin-top: 80px;
-    overflow: hidden;
-  }
-  
-  .slider {
-    position: relative;
-    height: 100%;
-    width: 100%;
-  }
-  
-  .slide {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 0;
-    transition: opacity 0.8s ease;
-  }
-  
-  .slide.active {
-    opacity: 1;
-    pointer-events: auto;
-    z-index: 1;
-  }
-  
-  .slider-btn {
-    z-index: 2;
-  }
-  
-  .slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  
-  .slide-content {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    color: #ffffff;
-    background: rgba(0, 0, 0, 0.5);
-    padding: 40px 60px;
-    border-radius: 12px;
-    max-width: 600px;
-  }
-  
-  .slide-content h1 {
-    font-size: 48px;
-    margin-bottom: 15px;
-  }
-  
-  .slide-content p {
-    font-size: 20px;
-    margin-bottom: 25px;
-  }
-  
-  /* Botones del slider */
-  .slider-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.5);
-    color: #ffffff;
-    border: none;
-    width: 50px;
-    height: 50px;
-    font-size: 24px;
-    cursor: pointer;
-    border-radius: 8px;
-    transition: background 0.3s;
-  }
-  
-  .slider-btn:hover {
-    background: rgba(0, 0, 0, 0.8);
-  }
-  
-  .slider-btn.prev {
-    left: 20px;
-  }
-  
-  .slider-btn.next {
-    right: 20px;
-  }
-  
-  /* ============================================
-     4. PREVIEW - Ropa y Zapatos (solo index.html)
-     ============================================ */
-  
-  .preview {
-    padding: 80px 40px;
-    text-align: center;
-  }
-  
-  .ropa-preview {
-    background: #f8f8f8;
-  }
-  
-  .zapatos-preview {
-    background: #ffffff;
-  }
-  
-  .preview h2 {
-    font-size: 36px;
-    margin-bottom: 10px;
-    color: #1a1a1a;
-  }
-  
-  .preview-subtitle {
-    font-size: 18px;
-    color: #666;
-    margin-bottom: 50px;
-  }
-  
-  /* ============================================
-     5. PRODUCTOS - Grid (index.html + ropa + zapatos)
-     ============================================ */
-  
-  .productos-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  
-  .producto-card {
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 10px 10px 20px;
-    min-height: 430px;
-    text-align: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s, box-shadow 0.3s;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  /* EFECTO ZOOM al hover */
-  .producto-card img {
-    width: 100%;
-    height: 400px;
-    object-fit: cover;
-    border-radius: 8px;
-    transition: transform 0.3s;
-  }
-  
-  .producto-card:hover img {
-    transform: scale(1.05);
-  }
-  
-  .producto-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  }
-  
-  .producto-card h3 {
-    font-size: 20px;
-    margin: 15px 0 10px;
-    color: #1a1a1a;
-  }
-  
-  .producto-card .descripcion {
-    font-size: 15px;
-    color: #666;
-    margin-bottom: 10px;
-    line-height: 1.4;
-  }
-  
-  .producto-card .precio {
-    font-size: 24px;
-    font-weight: 700;
-    color: #e63946;
-    margin: 10px 0 20px;
-  }
-  
-  /* ============================================
-     6. BOTONES - Generales (todas las páginas)
-     ============================================ */
-  
-  .btn {
-    display: inline-block;
-    padding: 12px 28px;
-    font-size: 16px;
-    font-weight: 600;
-    border-radius: 8px;
-    transition: all 0.3s;
-    cursor: pointer;
-    border: none;
-  }
-  
-  .btn-primary {
-    background: #e63946;
-    color: #ffffff;
-  }
-  
-  .btn-primary:hover {
-    background: #d62839;
-    transform: translateY(-2px);
-  }
-  
-  .btn-secondary {
-    background: #1a1a1a;
-    color: #ffffff;
-  }
-  
-  .btn-secondary:hover {
-    background: #333;
-    transform: translateY(-2px);
-  }
-  
-  .btn-large {
-    padding: 16px 40px;
-    font-size: 18px;
-    margin-top: 40px;
-  }
-  
-  /* ============================================
-     7. CONTACTO - Email + Sociales (index.html + contacto/index.html)
-     ============================================ */
-  
-  .contacto {
-    background: #f8f8f8;
-    padding: 80px 40px;
-    text-align: center;
-  }
-  
-  .contacto-container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  
-  .contacto h2 {
-    font-size: 36px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: #1a1a1a;
-  }
-  
-  .contacto-subtitulo {
-    font-size: 18px;
-    color: #666;
-    margin-bottom: 50px;
-  }
-  
-  .contacto-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  
-  .contacto-item {
-    background: #ffffff;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  }
-  
-  .contacto-icon {
-    font-size: 36px;
-    margin-bottom: 15px;
-    color: #1a1a1a;
-  }
-  
-  .contacto-item h3 {
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 10px;
-    color: #1a1a1a;
-  }
-  
-  .contacto-item p {
-    font-size: 15px;
-    color: #666;
-  }
-  
-  .contacto-item a {
-    color: #1a1a1a;
-  }
-  
-  /* Botones sociales */
-  .btn-social {
-    display: inline-block;
-    padding: 10px 24px;
-    border-radius: 8px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.3s;
-    margin-top: 10px;
-  }
-  
-  .btn-social.instagram {
-    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-    color: #ffffff;
-  }
-  
-  .btn-social.instagram:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
-  }
-  
-  .btn-social.facebook {
-    background: #1877F2;
-    color: #ffffff;
-  }
-  
-  .btn-social.facebook:hover {
-    background: #166fe5;
-    transform: translateY(-2px);
-  }
-  
-  /* ============================================
-     8. FOOTER - Pie de página (todas las páginas)
-     ============================================ */
-  
-  .footer {
-    background: #1a1a1a;
-    color: #ffffff;
-    text-align: center;
-    padding: 30px;
-  }
-  
-  .footer p {
-    font-size: 15px;
-  }
-  
-  /* ============================================
-     9. ANIMACIONES - Fade In + Slide Up (todas las páginas)
-     ============================================ */
-  
-  .fade-in {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  
-  .fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  
-  /* ============================================
-     10. RESPONSIVE - Móvil (todas las páginas)
-     ============================================ */
-  
-  @media (max-width: 968px) {
-    .nav {
-      padding: 20px;
-    }
-    
-    .menu {
-      position: fixed;
-      top: 70px;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      flex-direction: column;
-      padding: 30px;
-      gap: 20px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      transform: translateY(-150%);
-      transition: transform 0.3s;
-    }
-    
-    .menu.active {
-      transform: translateY(0);
-    }
-    
-    .menu-toggle {
-      display: block;
-    }
-    
-    .hero {
-      height: 500px;
-    }
-    
-    .slide-content h1 {
-      font-size: 36px;
-    }
-    
-    .slide-content p {
-      font-size: 16px;
-    }
-    
-    .productos-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-    
-    .contacto-grid {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-    
-    .preview,
-    .contacto {
-      padding: 60px 20px;
-    }
-  }
-  
-  @media (max-width: 576px) {
-    .productos-grid {
-      grid-template-columns: 1fr;
-    }
-    
-    .slide-content {
-      padding: 30px 20px;
-    }
-    
-    .slide-content h1 {
-      font-size: 28px;
-    }
-    
-    .slide-content p {
-      font-size: 14px;
-    }
-    
-    .btn {
-      padding: 10px 20px;
-      font-size: 14px;
-    }
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
 
-  /* ============================================
-   11. CONTACTO FULL - Página contacto/index.html
-   ============================================ */
+body {
+  font-family: "Inter", sans-serif;
+  color: #1b1b1b;
+  background: #ffffff;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
 
-.hero-contacto {
-  background: linear-gradient(135deg, #e63946, #1a1a1a);
-  height: 300px;
-  margin-top: 80px;
+img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =====================================
+   VARIABLES
+===================================== */
+
+:root {
+  --black: #111111;
+  --gray: #666666;
+  --light-gray: #f7f7f5;
+  --border: #e8e8e8;
+  --white: #ffffff;
+  --radius: 18px;
+  --container: 1200px;
+}
+
+/* =====================================
+   CONTENEDOR GENERAL
+===================================== */
+
+.container {
+  width: min(90%, var(--container));
+  margin: 0 auto;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 0;
+  z-index: 1000;
+}
+
+.nav__container {
+  width: min(90%, var(--container));
+  margin: 0 auto;
+  padding: 14px 22px;
+
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 50px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
-.hero-contacto .hero-content {
-  text-align: center;
-  color: #ffffff;
+.nav__brand {
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  white-space: nowrap;
 }
 
-.hero-contacto h1 {
-  font-size: 48px;
-  margin-bottom: 10px;
+.nav__brand span {
+  color: #999999;
 }
 
-.hero-contacto p {
-  font-size: 20px;
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
 }
 
-.contacto-full {
-  padding: 80px 40px;
-  background: #ffffff;
-}
-
-.contacto-full-item {
-  background: #f8f8f8;
-  padding: 40px;
-  border-radius: 12px;
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.contacto-full-item .contacto-icon {
-  font-size: 48px;
-  margin-bottom: 20px;
-  color: #e63946;
-}
-
-.contacto-full-item h3 {
-  font-size: 28px;
-  margin-bottom: 10px;
-  color: #1a1a1a;
-}
-
-.contacto-full-item p {
-  font-size: 16px;
-  color: #666;
-  margin-bottom: 15px;
-}
-
-.btn-whatsapp {
-  background: #25D366;
-  color: #ffffff;
-  display: inline-block;
-  padding: 12px 28px;
-  font-size: 16px;
-  font-weight: 600;
-  border-radius: 8px;
-  transition: all 0.3s;
-  margin: 10px 0;
-}
-
-.btn-whatsapp:hover {
-  background: #128C7E;
-  transform: translateY(-2px);
-}
-
-.contacto-info {
+.nav__links a {
+  color: #555555;
   font-size: 14px;
-  color: #999;
-  margin-top: 10px;
+  transition: color 0.3s ease;
 }
 
-.contacto-ubicacion {
-  font-size: 16px;
-  color: #666;
-  margin: 15px 0;
+.nav__links a:hover {
+  color: var(--black);
 }
 
-.contacto-horario-lista {
-  list-style: none;
-  text-align: left;
-  margin: 15px 0;
-  padding: 0 20px;
+.nav__button {
+  padding: 12px 22px;
+  border-radius: 30px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 14px;
+  transition: transform 0.3s ease, background 0.3s ease;
 }
 
-.contacto-horario-lista li {
-  font-size: 15px;
-  color: #666;
-  margin-bottom: 8px;
+.nav__button:hover {
+  transform: translateY(-2px);
+  background: #333333;
 }
 
-.formulario-contacto {
-  background: #f8f8f8;
-  padding: 80px 40px;
+/* =====================================
+   HERO
+===================================== */
+
+.hero {
+  position: relative;
+  padding: 95px 0 10px;
+  overflow: hidden;
+}
+
+.hero__background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 85% 15%, #eeeeee 0%, transparent 42%);
+}
+
+.hero__container {
+  width: min(90%, var(--container));
+  margin: 0 auto;
+}
+
+.hero__content {
+  max-width: 700px;
+}
+
+.hero__scroll {
+  display: none;
+}
+
+.hero__tag,
+.section-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: #777777;
+}
+
+.hero__title {
+  margin-top: 20px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 5.5vw, 68px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.hero__description {
+  margin-top: 18px;
+}
+
+.hero__actions {
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 14px 30px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.btn--primary {
+  background: var(--black);
+  color: var(--white);
+}
+
+.btn--primary:hover {
+  transform: translateY(-3px);
+  background: #333333;
+}
+
+.btn--secondary {
+  border: 1px solid #dddddd;
+  background: var(--white);
+}
+
+.btn--secondary:hover {
+  transform: translateY(-3px);
+  background: #f5f5f5;
+}
+
+
+.scroll-line {
+  width: 1px;
+  height: 45px;
+  background: #aaaaaa;
+}
+
+/* =====================================
+   CATÁLOGO
+===================================== */
+
+.catalog {
+  padding: 20px 0 70px;
+}
+
+.section-header {
+  max-width: 650px;
+  margin: 0 auto 50px;
   text-align: center;
 }
 
-.formulario-container {
+.section-header h2 {
+  margin: 18px 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 5vw, 52px);
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.section-header p {
+  color: var(--gray);
+  font-size: 17px;
+}
+
+/* =====================================
+   FILTROS
+===================================== */
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 45px;
+}
+
+.filter-btn {
+  padding: 10px 22px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--white);
+  color: var(--black);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--white);
+}
+
+.filters:empty,
+.pagination:empty {
+  display: none;
+  margin: 0;
+  padding: 0;
+}
+/* =====================================
+   GALERÍA
+===================================== */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 360px;
+  gap: 25px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #f5f5f5;
+  min-height: 360px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.gallery-item.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-item__overlay {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 45px 25px 25px;
+  color: var(--white);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.72),
+    transparent
+  );
+}
+
+.gallery-item__cat {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: 0.85;
+  text-transform: uppercase;
+}
+
+.gallery-item__label {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Formatos usados desde JavaScript */
+
+.gallery-item.tall {
+  grid-row: span 2;
+}
+
+.gallery-item.wide {
+  grid-column: span 2;
+}
+
+/* grid-row: span 2 hace que el producto ocupe dos filas. */
+/* =====================================
+   PAGINACIÓN
+===================================== */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 60px;
+}
+
+.pagination button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--black);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pagination button:hover,
+.pagination button.active {
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--white);
+}
+
+/* =====================================
+   BENEFICIOS
+===================================== */
+
+.features {
+  padding: 100px 0;
+  background: #f8f8f6;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.feature {
+  padding: 40px;
+  border-radius: var(--radius);
+  background: var(--white);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+}
+
+.feature__icon {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.feature h3 {
+  margin-bottom: 15px;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+}
+
+.feature p {
+  color: var(--gray);
+}
+
+/* =====================================
+   CONTACTO
+===================================== */
+
+.contact {
+  padding: 110px 0;
+}
+
+.contact-box {
+  padding: 80px 50px;
+  border-radius: 30px;
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+}
+
+.contact-content {
   max-width: 600px;
   margin: 0 auto;
 }
 
-.formulario-container h2 {
-  font-size: 36px;
-  margin-bottom: 10px;
-  color: #1a1a1a;
+.contact .section-tag {
+  color: #bdbdbd;
 }
 
-.formulario-subtitulo {
-  font-size: 18px;
-  color: #666;
-  margin-bottom: 40px;
-}
-
-.formulario {
-  background: #ffffff;
-  padding: 40px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-.formulario-group {
-  margin-bottom: 20px;
-}
-
-.formulario-group label {
-  font-size: 16px;
+.contact h2 {
+  margin: 25px 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 5vw, 50px);
   font-weight: 600;
-  color: #1a1a1a;
-  margin-bottom: 8px;
-  display: block;
+  line-height: 1.15;
 }
 
-.formulario-group input,
-.formulario-group textarea {
-  width: 100%;
-  padding: 12px 16px;
-  font-size: 16px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  transition: border 0.3s;
+.contact p {
+  margin-bottom: 35px;
+  color: #cccccc;
 }
 
-.formulario-group input:focus,
-.formulario-group textarea:focus {
-  outline: none;
-  border-color: #e63946;
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+  padding: 50px 0;
+  border-top: 1px solid var(--border);
 }
 
-.formulario-group textarea {
-  resize: vertical;
-  min-height: 120px;
+.footer-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
 }
 
-@media (max-width: 968px) {
-  .hero-contacto h1 {
-    font-size: 36px;
-  }
-  
-  .hero-contacto p {
-    font-size: 16px;
-  }
-  
-  .contacto-full {
-    padding: 60px 20px;
-  }
-  
-  .contacto-full-item {
-    padding: 30px;
-  }
-  
-  .formulario-contacto {
-    padding: 60px 20px;
-  }
-  
-  .formulario {
-    padding: 30px 20px;
-  }
+.footer-brand p {
+  max-width: 300px;
+  margin-top: 15px;
+  color: #777777;
 }
 
-/* Hero Accesorios (similar a Ropa/Zapatos) */
-.hero-accesorios {
-  background: linear-gradient(135deg, #1a1a1a, #333);
-  height: 300px;
-  margin-top: 80px;
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 25px;
+  color: #666666;
+}
+
+.footer-links a:hover {
+  color: var(--black);
+}
+
+.footer-bottom {
+  margin-top: 40px;
+  color: #999999;
+  font-size: 14px;
+}
+
+/* =====================================
+   BOTÓN WHATSAPP
+===================================== */
+
+.whatsapp-float {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 1000;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+
+  background: #25d366;
+  color: var(--white);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+
+  transition: transform 0.3s ease, background 0.3s ease;
 }
 
-.hero-accesorios .hero-content {
-  text-align: center;
-  color: #ffffff;
+.whatsapp-float:hover {
+  transform: translateY(-5px) scale(1.04);
+  background: #1ebe5b;
 }
 
-.hero-accesorios h1 {
-  font-size: 48px;
-  margin-bottom: 10px;
+/* =====================================
+   ANIMACIONES
+===================================== */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.hero-accesorios p {
-  font-size: 20px;
+[data-reveal].in-view {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* Lista productos (común para ropa, zapatos, accesorios) */
-.lista-productos {
-  padding: 80px 40px;
-  background: #ffffff;
+/* =====================================
+   RESPONSIVE TABLET
+===================================== */
+@media (max-width: 1000px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 330px;
+  }
+
+  .gallery-item {
+    min-height: 330px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-@media (max-width: 968px) {
-  .hero-accesorios h1 {
+@media (max-width: 700px) {
+  .nav__links,
+  .nav__button {
+    display: none;
+  }
+
+  .hero {
+    padding: 105px 0 10px;
+  }
+
+  .hero__title {
+    font-size: 45px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+  }
+
+  .catalog {
+    padding: 20px 0 60px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 430px;
+    gap: 18px;
+  }
+
+  .gallery-item,
+  .gallery-item.tall,
+  .gallery-item.wide {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 430px;
+  }
+
+  .section-header {
+    margin: 0 auto 35px;
+  }
+
+  .section-header h2 {
+    font-size: 38px;
+  }
+
+  .contact-box {
+    padding: 50px 25px;
+  }
+
+  .contact h2 {
     font-size: 36px;
   }
-  
-  .hero-accesorios p {
-    font-size: 16px;
-  }
-  
-  .lista-productos {
-    padding: 60px 20px;
+
+  .footer-content {
+    flex-direction: column;
   }
 }
 
-/* ============================================
-   12. CATEGORÍAS ROPA - Página ropa/index.html
-   ============================================ */
-
-   .categorias-ropa {
-    padding: 80px 40px;
-    background: #f8f8f8;
-    text-align: center;
-  }
-  
-  .categorias-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  
-  .categoria-card {
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 30px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-  
-  .categoria-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  }
-  
-  .categoria-card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 8px;
-    margin-bottom: 20px;
-  }
-  
-  .categoria-card h3 {
-    font-size: 28px;
-    margin-bottom: 10px;
-    color: #1a1a1a;
-  }
-  
-  .categoria-card p {
-    font-size: 16px;
-    color: #666;
-    margin-bottom: 20px;
-  }
-  
-  /* Heroes para subcategorías */
-  .hero-ninos,
-  .hero-mujer,
-  .hero-hombre {
-    background: linear-gradient(135deg, #e63946, #1a1a1a);
-    height: 300px;
-    margin-top: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .hero-ninos .hero-content,
-  .hero-mujer .hero-content,
-  .hero-hombre .hero-content {
-    text-align: center;
-    color: #ffffff;
-  }
-  
-  .hero-ninos h1,
-  .hero-mujer h1,
-  .hero-hombre h1 {
-    font-size: 48px;
-    margin-bottom: 10px;
-  }
-  
-  .hero-ninos p,
-  .hero-mujer p,
-  .hero-hombre p {
-    font-size: 20px;
-  }
-  
-  @media (max-width: 968px) {
-    .categorias-grid {
-      grid-template-columns: 1fr;
-    }
-    
-    .hero-ninos h1,
-    .hero-mujer h1,
-    .hero-hombre h1 {
-      font-size: 36px;
-    }
-  }
-  /* Preview Accesorios */
-.accesorios-preview {
-  background: #f0f0f0;
-}

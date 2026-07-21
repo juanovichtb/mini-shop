@@ -1,151 +1,271 @@
-/* ============================================
-   js/main.js - Mini Shop
-   Slider automático + menú móvil
-   ============================================ */
+const PAGE_SIZE = 20;
+let currentPage = 0;
+let allProducts = [];
+let revealObserver = null;
 
-// ============================================
-// 1. SLIDER AUTOMÁTICO (solo index.html)
-// ============================================
-const slider = document.getElementById('slider');
+const DATA_URL =
+  "https://script.google.com/macros/s/AKfycbzxxV0dsXpYT-ow4Hz8GlR7E4sYx0smyzPxKX8TySPUx_ZT6cP-d-6xhbAAtAPsQxHaUg/exec";
+  //"https://script.google.com/macros/s/AKfycbwPAGueJH4A7CgFb6CgXWGSywRwc9DMbyIo7UQONfqv9hrmTQCn0SYkueBVhwtWuSjXzQ/exec";
 
-if (slider) {
-  const slides = document.querySelectorAll('.slide');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  let currentIndex = 0;
-  const totalSlides = slides.length;
-  const slideInterval = 4000;
+const grid = document.getElementById("gallery-grid");
+const pagination = document.getElementById("pagination");
+const filters = document.getElementById("filters");
 
-  function showSlide(index) {
-    slides.forEach(slide => slide.classList.remove('active'));
+/*
+=====================================
+CARGAR DATOS
+=====================================
+*/
+async function fetchProducts() {
+  const response = await fetch(DATA_URL, {
+    cache: "no-store"
+  });
 
-    if (index >= totalSlides) currentIndex = 0;
-    else if (index < 0) currentIndex = totalSlides - 1;
-    else currentIndex = index;
-
-    slides[currentIndex].classList.add('active');
+  if (!response.ok) {
+    throw new Error("Error cargando catálogo");
   }
 
-  function nextSlide() {
-    showSlide(currentIndex + 1);
-  }
+  const data = await response.json();
 
-  function prevSlide() {
-    showSlide(currentIndex - 1);
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      nextSlide();
-      resetTimer();
-    });
-  }
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      prevSlide();
-      resetTimer();
-    });
-  }
-
-  let slideTimer = setInterval(nextSlide, slideInterval);
-
-  function resetTimer() {
-    clearInterval(slideTimer);
-    slideTimer = setInterval(nextSlide, slideInterval);
-  }
-
-  showSlide(0);
+  return data.map((item, index) => ({
+    id: index,
+    nombre: item.nombre,
+    small: item.small,
+    medium: item.medium,
+    large: item.large,
+    category: "producto"
+  }));
 }
 
-// ============================================
-// 2. MENÚ MÓVIL (todas las páginas)
-// ============================================
-const menuToggle = document.getElementById('menuToggle');
-const menu = document.querySelector('.menu');
+/*
+=====================================
+IMAGEN RESPONSIVE
+=====================================
+*/
+function getImage(item) {
+  if (window.innerWidth < 600) {
+    return item.small;
+  }
 
-if (menuToggle && menu) {
-  menuToggle.addEventListener('click', () => {
-    menu.classList.toggle('active');
+  if (window.innerWidth < 1200) {
+    return item.medium;
+  }
 
-    const icon = menuToggle.querySelector('i');
-    if (!icon) return;
+  return item.large;
+}
 
-    if (menu.classList.contains('active')) {
-      icon.classList.remove('fa-bars');
-      icon.classList.add('fa-times');
-    } else {
-      icon.classList.remove('fa-times');
-      icon.classList.add('fa-bars');
+/*
+=====================================
+ANIMACIONES REVEAL
+=====================================
+*/
+function initRevealObserver() {
+  if (revealObserver) return;
+
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -40px 0px"
+    }
+  );
+}
+
+function observeRevealElements(scope = document) {
+  initRevealObserver();
+
+  const elements = scope.querySelectorAll("[data-reveal]");
+
+  elements.forEach((element) => {
+    if (!element.classList.contains("in-view")) {
+      revealObserver.observe(element);
     }
   });
+}
 
-  menu.querySelectorAll('a').forEach(enlace => {
-    enlace.addEventListener('click', () => {
-      menu.classList.remove('active');
+/*
+=====================================
+CREAR TARJETA
+=====================================
+*/
+function createCard(product) {
+  const card = document.createElement("article");
+  card.className = "gallery-item";
+  card.setAttribute("data-reveal", "");
 
-      const icon = menuToggle.querySelector('i');
-      if (!icon) return;
+  card.innerHTML = `
+    <img
+      src="${getImage(product)}"
+      loading="lazy"
+      alt="${product.nombre}">
+    <div class="gallery-item__overlay">
+      <span class="gallery-item__cat">
+        ${product.category}
+      </span>
+      <span class="gallery-item__label">
+        ${product.nombre.replace(/\.[^/.]+$/, "")}
+      </span>
+    </div>
+  `;
 
-      icon.classList.remove('fa-times');
-      icon.classList.add('fa-bars');
-    });
+  const img = card.querySelector("img");
+
+  img.onerror = () => {
+    img.src =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800">
+          <rect width="100%" height="100%" fill="#eeeeee"/>
+          <text
+            x="50%"
+            y="50%"
+            text-anchor="middle"
+            fill="#777"
+            font-size="30"
+            font-family="Arial, sans-serif">
+            Imagen no disponible
+          </text>
+        </svg>
+      `);
+  };
+
+  return card;
+}
+
+/*
+=====================================
+MOSTRAR PAGINA
+=====================================
+*/
+function renderPage(page, shouldScroll = true) {
+  currentPage = page;
+  grid.innerHTML = "";
+
+  const start = page * PAGE_SIZE;
+  const end = start + PAGE_SIZE;
+  const products = allProducts.slice(start, end);
+
+  products.forEach((product) => {
+    grid.appendChild(createCard(product));
+  });
+
+  renderPagination();
+  observeRevealElements(grid);
+
+  if (shouldScroll) {
+    const catalogSection = document.querySelector("#catalog");
+
+    if (catalogSection) {
+      window.scrollTo({
+        top: catalogSection.offsetTop,
+        behavior: "smooth"
+      });
+    }
+  }
+}
+
+/*
+=====================================
+PAGINACION
+=====================================
+*/
+function renderPagination() {
+  pagination.innerHTML = "";
+
+  const totalPages = Math.ceil(allProducts.length / PAGE_SIZE);
+
+  for (let i = 0; i < totalPages; i++) {
+    const button = document.createElement("button");
+    button.textContent = i + 1;
+
+    if (i === currentPage) {
+      button.classList.add("active");
+    }
+
+    button.onclick = () => {
+      renderPage(i);
+    };
+
+    pagination.appendChild(button);
+  }
+}
+
+/*
+=====================================
+FILTROS
+=====================================
+*/
+function initFilters() {
+  if (!filters) return;
+
+  filters.innerHTML = `
+    <button class="filter-btn active">
+      Todos
+    </button>
+  `;
+}
+
+/*
+=====================================
+ACTUALIZAR IMAGENES AL REDIMENSIONAR
+=====================================
+*/
+function refreshVisibleImages() {
+  const cards = grid.querySelectorAll(".gallery-item img");
+
+  const start = currentPage * PAGE_SIZE;
+  const end = start + PAGE_SIZE;
+  const products = allProducts.slice(start, end);
+
+  cards.forEach((img, index) => {
+    const product = products[index];
+    if (!product) return;
+
+    const newSrc = getImage(product);
+
+    if (img.src !== newSrc) {
+      img.src = newSrc;
+    }
   });
 }
 
-// ============================================
-// 3. FUNCIONES AUXILIARES
-// ============================================
-function crearBotonWhatsApp(nombreProducto, precio) {
-  const numero = '593984928135';
-  const mensaje = `Hola 👋, me interesa: ${nombreProducto} - $${precio} 📱`;
-  return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
-}
+let resizeTimeout = null;
 
-function renderProductos(listaProductos, containerId) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimeout);
 
-  container.innerHTML = '';
-
-  listaProductos.forEach(producto => {
-    const urlWhatsApp = crearBotonWhatsApp(producto.nombre, producto.precio);
-
-    const productoHTML = `
-      <div class="producto-card">
-        <img src="${producto.imagen}" alt="${producto.nombre}">
-        <h3>${producto.nombre}</h3>
-        <p class="descripcion">${producto.descripcion}</p>
-        <p class="precio">$${producto.precio}</p>
-        <a href="${urlWhatsApp}" class="btn btn-primary" target="_blank">🛒 Comprar</a>
-      </div>
-    `;
-
-    container.insertAdjacentHTML('beforeend', productoHTML);
-  });
-}
-
-// ============================================
-// 4. INICIALIZACIÓN
-// ============================================
-const isHomePage = window.location.pathname.includes('index.html') &&
-  !window.location.pathname.includes('/ropa/') &&
-  !window.location.pathname.includes('/zapatos/') &&
-  !window.location.pathname.includes('/accesorios/') &&
-  !window.location.pathname.includes('/contacto/');
-
-if (isHomePage) {
-  console.log('🚀 Mini Shop - Home cargada');
-} else {
-  console.log('📦 Mini Shop - Página cargada');
-}
-
-document.querySelectorAll('.btn-whatsapp').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const producto = btn.dataset.producto || '';
-    const numero = '593999541732';
-    const mensaje = `Hola 👋, me interesa: ${producto}`;
-    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
-    window.open(url, '_blank');
-  });
+  resizeTimeout = setTimeout(() => {
+    if (allProducts.length) {
+      renderPage(currentPage, false);
+    }
+  }, 180);
 });
+
+/*
+=====================================
+INICIO
+=====================================
+*/
+async function init() {
+  try {
+    allProducts = await fetchProducts();
+    initFilters();
+    observeRevealElements(document);
+    renderPage(0, false);
+  } catch (error) {
+    console.error(error);
+
+    grid.innerHTML = `
+      <p>No se pudo cargar el catálogo.</p>
+    `;
+  }
+}
+
+init();

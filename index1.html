@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Shop - Ropa, Zapatos y Accesorios Deportivos</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER / MENÚ -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">Mini Shop</a>
+
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="ropa/index.html">Ropa</a></li>
+                <li><a href="zapatos/index.html">Zapatos</a></li>
+                <li><a href="accesorios/index.html">Accesorios</a></li>
+                <li><a href="contacto/index.html">Contacto</a></li>
+            </ul>
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- HERO / SLIDER PRINCIPAL -->
+    <section class="hero">
+        <div class="slider" id="slider">
+            <div class="slide active">
+                <img src="assets/img/portada/ropaDeportiva.png" alt="Ropa Deportiva">
+                <div class="slide-content">
+                    <h1>Ropa Deportiva</h1>
+                    <p>Calidad y confort para tu entrenamiento</p>
+                    <a href="ropa/index.html" class="btn btn-primary">Ver Ropa</a>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img src="assets/img/portada/zapatosDeportivos.png" alt="Zapatos Deportivos">
+                <div class="slide-content">
+                    <h1>Zapatos Deportivos</h1>
+                    <p>Amortiguación premium para running</p>
+                    <a href="zapatos/index.html" class="btn btn-primary">Ver Zapatos</a>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img src="assets/img/portada/accesoriosDeportivos.png" alt="Accesorios">
+                <div class="slide-content">
+                    <h1>Accesorios Deportivos</h1>
+                    <p>Gorras, bolsas y más para completar tu estilo</p>
+                    <a href="accesorios/index.html" class="btn btn-primary">Ver Accesorios</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones del slider -->
+        <button class="slider-btn prev" id="prevBtn">&#10094;</button>
+        <button class="slider-btn next" id="nextBtn">&#10095;</button>
+    </section>
+
+    <!-- PREVIEW ROPA -->
+    <section class="preview ropa-preview">
+        <h2>Ropa Deportiva</h2>
+        <p class="preview-subtitle">Camisetas, shorts y más para tu entrenamiento</p>
+
+        <div class="productos-grid">
+            <div class="producto-card">
+                <img src="assets/img/chompa_hombre_1.webp" alt="Chompa Urbano">
+                <h3>Chompa Urbano</h3>
+                <p class="descripcion">Estilo urbano para uso diario</p>
+                <a href="ropa/index.html" class="btn btn-secondary">Ver todos</a>
+            </div>
+
+            <div class="producto-card">
+                <img src="assets/img/chompa_mujer_2.webp" alt="Chaqueta Bomber">
+                <h3>Chaqueta Bomber</h3>
+                <p class="descripcion">Ideal para uso diario y combinar con outfits casuales</p>
+                <a href="ropa/index.html" class="btn btn-secondary">Ver todos</a>
+            </div>
+
+            <div class="producto-card">
+                <img src="assets/img/chompa_mujer_1.webp" alt="sudadera oversize">
+                <h3>sudadera oversize</h3>
+                <p class="descripcion">Cómodo, holgado y perfecto para un estilo relajado.</p>
+                <a href="ropa/index.html" class="btn btn-secondary">Ver todos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREVIEW ZAPATOS -->
+    <section class="preview zapatos-preview">
+        <h2>Zapatos Deportivos</h2>
+        <p class="preview-subtitle">Zapatillas para running y entrenamiento</p>
+
+        <div class="productos-grid">
+            <div class="producto-card">
+                <img src="assets/img/zapato_1 (2).webp" alt="Zapatilla deportiva Puma">
+                <h3>Zapatilla deportiva Puma</h3>
+                <p class="descripcion">Ideal para uso diario y combinar con outfits casuales.</p>
+                <a href="zapatos/index.html" class="btn btn-secondary">Ver todos</a>
+            </div>
+
+            <div class="producto-card">
+                <img src="assets/img/zapato_1 (3).webp" alt="Zapatilla deportiva Adidas">
+                <h3>Zapatilla deportiva Adidas</h3>
+                <p class="descripcion">Cómoda, ligera y versátil para actividades cotidianas.</p>
+                <a href="zapatos/index.html" class="btn btn-secondary">Ver todos</a>
+            </div>
+
+            <div class="producto-card">
+                <img src="assets/img/pupos_puma.webp" alt="Guayos Puma">
+                <h3>Guayos Puma</h3>
+                <p class="descripcion">Diseñados para brindar tracción y rendimiento en la cancha.</p>
+                <a href="zapatos/index.html" class="btn btn-secondary">Ver todos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREVIEW ACCESORIOS (NUEVA SECCIÓN) -->
+    <section class="preview accesorios-preview">
+        <h2>Accesorios Deportivos</h2>
+        <p class="preview-subtitle">Gorras, cinturillas, bolsas y más</p>
+
+        <div class="productos-grid">
+            <div class="producto-card">
+                <img src="assets/img/bolso_8.webp" alt="Bolso cruzado Adidas">
+                <h3>Bolso cruzado Adidas</h3>
+                <p class="descripcion">Compacto y funcional, ideal para llevar lo esencial con estilo.</p>
+                <a href="accesorios/index.html" class="btn btn-secondary">Ver todos</a>
+            </div>
+
+            <div class="producto-card">
+                <img src="assets/img/bolso_9.webp" alt="Mochila urbana Puma">
+                <h3>Mochila urbana Puma</h3>
+                <p class="descripcion">Diseño moderno y cómodo, perfecta para salidas casuales o uso diario.</p>
+                <a href="accesorios/index.html" class="btn btn-secondary">Ver todos</a>
+            </div>
+
+            <div class="producto-card">
+                <img src="assets/img/mochila_5.webp" alt="Mochila rosada">
+                <h3>Mochila rosada</h3>
+                <p class="descripcion">Ideal para uso diario, ligera y práctica para llevar artículos personales.</p>
+                <a href="accesorios/index.html" class="btn btn-secondary">Ver todos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO (preview) -->
+    <section class="contacto" id="contacto">
+        <div class="contacto-container">
+            <h2>Contáctanos</h2>
+            <p class="contacto-subtitulo">¿Tienes preguntas? Estamos aquí para ayudarte</p>
+
+            <div class="contacto-grid">
+                <div class="contacto-item">
+                    <div class="contacto-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:tuemail@dominio.com">tuemail@dominio.com</a></p>
+                </div>
+
+                <div class="contacto-item">
+                    <div class="contacto-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <a href="https://www.instagram.com/deportivoale14/" class="btn-social instagram" target="_blank">
+                        Seguir
+                    </a>
+                </div>
+
+                <div class="contacto-item">
+                    <div class="contacto-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <h3>Facebook</h3>
+                    <a href="https://l.instagram.com/?u=https%3A%2F%2Fwww.facebook.com%2Fmarketplace%2Fprofile%2F100001889309205%2F%3Fref%3Dpermalink%26mibextid%3DdXMIcH%26utm_source%3Dig%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio&e=AUAOsgTsbYwG9YfdzRuU9uJcN7EC5kvHE082vhuwRq4zDWmxg7UOFURWnCxxW2tz8eJNGCeFZZ6kEK5iCI7UxB50rEoKSgaXiNgPlyvPem0Uun42AypyslWa2MgMFBlyt4qS0jY"
+                        class="btn-social facebook" target="_blank">
+                        Seguir
+                    </a>
+                </div>
+            </div>
+
+            <a href="contacto/index.html" class="btn btn-primary btn-large">
+                Ver toda la información de contacto
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Mini Shop. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

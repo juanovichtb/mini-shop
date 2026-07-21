@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test imagen Directa</title>
+  <style>
+    body{background:#111;color:#fff;font-family:Arial,sans-serif;padding:40px}
+    img{max-width:300px;display:block;border:1px solid #333}
+  </style>
+</head>
+<body>
+  <h1>Prueba de imagen directa</h1>
+  <img id="test" src="https://lh3.googleusercontent.com/d/1XiwD2u9RFpp1y4S2zUYfQeuoHTPrk1wm=w1200" alt="test">
+  <script>
+    const img = document.getElementById('test');
+    img.onload = () => console.log('TEST DIRECT LOADED', img.currentSrc || img.src);
+    img.onerror = () => console.log('TEST DIRECT ERROR', img.currentSrc || img.src);
+    setTimeout(() => console.log('TEST DIRECT COMPLETE?', img.complete, img.naturalWidth, img.naturalHeight), 2000);
+  </script>
+</body>
+</html>
